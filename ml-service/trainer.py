@@ -102,7 +102,9 @@ def _training_loop(version):
         import numpy as np
 
         # Load current model for fine-tuning
-        model_path = LOCAL_MODEL_PATH if os.path.exists(LOCAL_MODEL_PATH) else 'prithivMLmods/deepfake-detector-model-v1'
+        if not os.path.exists(LOCAL_MODEL_PATH):
+            raise FileNotFoundError(f'Local SigLIP model not found at {LOCAL_MODEL_PATH}. Run the ML service once to download it.')
+        model_path = LOCAL_MODEL_PATH
         processor = AutoImageProcessor.from_pretrained(model_path)
         model = AutoModelForImageClassification.from_pretrained(model_path)
 

@@ -25,6 +25,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "@cloudflare/containers": "^0.3.7",
     "bcryptjs": "^2.4.3",
     "bull": "^4.12.9",
     "cors": "^2.8.5",
