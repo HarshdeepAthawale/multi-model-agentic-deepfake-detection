@@ -16,7 +16,8 @@ Pillow>=10.0.0
 numpy>=1.24.0
 
 # Media processing (for video frame extraction)
-opencv-python>=4.8.0
+opencv-python>=4.8.0,<5
+opencv-contrib-python<5  # OpenCV 5 drops cv2.dnn.readNetFromCaffe (face detector)
 
 # Face detection
 mediapipe>=0.10.0

@@ -1,0 +1,16 @@
+section,split,total,real,fake
+split_summary,train,100000,50000,50000
+split_summary,valid,20000,10000,10000
+split_summary,test,20000,10000,10000
+
+section,index,id,label,label_str,path
+sample_rows,0,31355,1,real,train/real/31355.jpg
+sample_rows,1,02884,1,real,train/real/02884.jpg
+sample_rows,2,33988,1,real,train/real/33988.jpg
+sample_rows,3,53875,1,real,train/real/53875.jpg
+sample_rows,4,24149,1,real,train/real/24149.jpg
+sample_rows,5,30627,1,real,train/real/30627.jpg
+sample_rows,6,62493,1,real,train/real/62493.jpg
+sample_rows,7,41925,1,real,train/real/41925.jpg
+sample_rows,8,62701,1,real,train/real/62701.jpg
+sample_rows,9,52219,1,real,train/real/52219.jpg

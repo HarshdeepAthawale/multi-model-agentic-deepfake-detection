@@ -101,10 +101,14 @@ services:
       TRAINING_DATASET_PATH: /app/uploads/training_dataset
       CHECKPOINT_DIR: /app/checkpoints
       TRAINING_CALLBACK_URL: http://backend:3001/api/admin/learning/training-complete
+      # Kaggle EfficientNet-B0 ensemble (off by default; set true + drop best_deepfake_model.pth into ml-service/model/)
+      KAGGLE_MODEL_ENABLED: ${KAGGLE_MODEL_ENABLED:-false}
+      KAGGLE_MODEL_PATH: /app/model/best_deepfake_model.pth
+      ML_KAGGLE_WEIGHT: ${ML_KAGGLE_WEIGHT:-0.5}
     volumes:
       - uploads:/app/uploads
       - ml-checkpoints:/app/checkpoints
-      - ./ml-service/model:/app/model # Mount model directory
+      - ./ml-service/model:/app/model # Mount model directory (put best_deepfake_model.pth here)
     networks:
       - deepfake-network
 

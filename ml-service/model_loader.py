@@ -58,7 +58,7 @@ def load_model():
         device = get_device()
 
         # Check for local model first
-        if os.path.exists(LOCAL_MODEL_PATH):
+        if os.path.exists(os.path.join(LOCAL_MODEL_PATH, "config.json")):
             model_path = LOCAL_MODEL_PATH
             logger.info(f'[MODEL_LOADER] Using local model from: {LOCAL_MODEL_PATH}')
         else:
@@ -161,7 +161,7 @@ def load_audio_model():
         device = get_device()
 
         # Check for local model first
-        if os.path.exists(LOCAL_AUDIO_MODEL_PATH):
+        if os.path.exists(os.path.join(LOCAL_AUDIO_MODEL_PATH, "config.json")):
             model_path = LOCAL_AUDIO_MODEL_PATH
             logger.info(f'[MODEL_LOADER] Using local audio model from: {LOCAL_AUDIO_MODEL_PATH}')
         else:
@@ -209,8 +209,8 @@ def is_audio_model_loaded():
 
 def get_model_info():
     """Get information about loaded models (image and audio)"""
-    model_source = "local (/app/model)" if os.path.exists(LOCAL_MODEL_PATH) else MODEL_ID_HF
-    audio_source = "local (/app/audio_model)" if os.path.exists(LOCAL_AUDIO_MODEL_PATH) else AUDIO_MODEL_ID_HF
+    model_source = "local (/app/model)" if os.path.exists(os.path.join(LOCAL_MODEL_PATH, "config.json")) else MODEL_ID_HF
+    audio_source = "local (/app/audio_model)" if os.path.exists(os.path.join(LOCAL_AUDIO_MODEL_PATH, "config.json")) else AUDIO_MODEL_ID_HF
 
     return {
         # Image model info

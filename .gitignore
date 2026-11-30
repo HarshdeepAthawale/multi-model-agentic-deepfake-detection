@@ -19,11 +19,11 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (NEVER commit these!)
-.env*
+.env
 .env.local
 .env.production
 .env.*.local
-.env.example
+# .env.example is intentionally tracked (template for contributors)
 
 # vercel
 .vercel
@@ -58,9 +58,13 @@ ml-service.log
 # Test files and directories
 test_images/
 test of ml pipeline/
-test_*.py
-*_test.py
 *_test.js
+
+# Local torch install (long-path workaround, not for repo)
+pt/
+
+# Claude Code config
+.claude/
 
 # Uploads
 uploads/

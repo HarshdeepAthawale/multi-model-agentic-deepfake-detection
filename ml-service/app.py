@@ -260,6 +260,21 @@ def run_inference(pipeline, images):
         # Extract fake probabilities - each result is a full prediction with all labels
         fake_probs = [extract_fake_probability(result) for result in results]
 
+        # Ensemble with the Kaggle EfficientNet-B0 model (env-gated; off by default).
+        # When enabled and a trained .pth is present, blend its per-frame fake probs
+        # with the HuggingFace pipeline probs so both models vote on every frame.
+        try:
+            from kaggle_model import is_kaggle_model_available, run_kaggle_inference
+            if is_kaggle_model_available():
+                w = float(os.environ.get('ML_KAGGLE_WEIGHT', '0.5'))
+                w = max(0.0, min(1.0, w))
+                kaggle_probs = run_kaggle_inference(images)
+                if kaggle_probs and len(kaggle_probs) == len(fake_probs):
+                    fake_probs = [(1.0 - w) * hf + w * kg for hf, kg in zip(fake_probs, kaggle_probs)]
+                    logger.info(f'[ML_SERVICE] Kaggle EfficientNet-B0 ensemble applied (weight={w})')
+        except Exception as ens_err:
+            logger.warn(f'[ML_SERVICE] Kaggle ensemble skipped: {ens_err}')
+
         return fake_probs, raw_results
 
     except Exception as e:
