@@ -21,8 +21,8 @@ COPY . .
 # Create checkpoints directory for model fine-tuning
 RUN mkdir -p /app/checkpoints
 
-# Model will be mounted as volume at /app/model
-# If not present, it will be downloaded from HuggingFace on first run
+# EfficientNet-B0 model mounted as volume at /app/model (best_deepfake_model.pth)
+# SigLIP + wav2vec2 download from hub on first run if not cached
 
 # Expose port
 EXPOSE 5000
