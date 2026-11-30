@@ -11,7 +11,7 @@ Three complementary models are fused to produce every verdict:
 
 | # | Model | Modality | Accuracy |
 |---|-------|----------|----------|
-| 01 | HuggingFace SigLIP (`prithivMLmods/deepfake-detector-model-v1`) | Image | 94.44% |
+| 01 | HuggingFace SigLIP | Image | 94.44% |
 | 02 | **EfficientNet-B0 — designed & trained from scratch** | Image | **99.79%** |
 | 03 | wav2vec2 audio detector | Audio | 92.86% |
 
