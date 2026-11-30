@@ -194,7 +194,7 @@ docker exec deepfake-redis redis-cli ping
 ```
 
 ### ML Service Not Loading Models
-Models auto-download on first run from HuggingFace. If startup is slow, check logs:
+Models auto-download on first run from the model hub. If startup is slow, check logs:
 ```bash
 docker compose logs -f ml-service | grep -i "model\|download"
 ```

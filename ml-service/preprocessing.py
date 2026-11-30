@@ -1,6 +1,6 @@
 """
 Preprocessing Module
-Handles image preprocessing for the Hugging Face model
+Handles image preprocessing for the SigLIP model
 """
 
 import os

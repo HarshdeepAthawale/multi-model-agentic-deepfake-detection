@@ -63,7 +63,7 @@ def load_model():
             logger.info(f'[MODEL_LOADER] Using local model from: {LOCAL_MODEL_PATH}')
         else:
             model_path = MODEL_ID_HF
-            logger.info(f'[MODEL_LOADER] Downloading model from HuggingFace: {MODEL_ID_HF}')
+            logger.info(f'[MODEL_LOADER] Downloading model from hub: {MODEL_ID_HF}')
 
         logger.info(f'[MODEL_LOADER] Loading model: {model_path}')
 
@@ -166,7 +166,7 @@ def load_audio_model():
             logger.info(f'[MODEL_LOADER] Using local audio model from: {LOCAL_AUDIO_MODEL_PATH}')
         else:
             model_path = AUDIO_MODEL_ID_HF
-            logger.info(f'[MODEL_LOADER] Downloading audio model from HuggingFace: {AUDIO_MODEL_ID_HF}')
+            logger.info(f'[MODEL_LOADER] Downloading audio model from hub: {AUDIO_MODEL_ID_HF}')
 
         logger.info(f'[MODEL_LOADER] Loading audio model: {model_path}')
 

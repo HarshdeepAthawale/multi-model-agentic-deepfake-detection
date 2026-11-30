@@ -100,7 +100,7 @@ Each agent has one job and passes a structured result to the next, so the pipeli
 - **Node.js + Express:** backend API and agent pipeline.
 - **JWT + role-based access:** secure login with Admin / Operative / Analyst roles.
 - **WebSockets:** live progress in the browser.
-- **PyTorch, HuggingFace Transformers, timm, PEFT (LoRA):** model training and inference.
+- **PyTorch, Transformers, timm, PEFT (LoRA):** model training and inference.
 - **OpenCV:** face detection and cropping.
 - **FastAPI:** serves the ensemble over HTTP; models load once at startup.
 - **PostgreSQL:** relational data (users → scans → per-model results → audit logs) with foreign keys and transactions; JSONB for raw model output.

@@ -1,0 +1,41 @@
+{
+  // Cloudflare Containers — SENTINEL ML Service (Flask + PyTorch)
+  // Deploy: cd ml-service && npx wrangler deploy
+  "name": "sentinel-ml",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-10",
+
+  "containers": [
+    {
+      "class_name": "MLContainer",
+      "image": "./Dockerfile",
+      // standard-3: 2 vCPU, 8 GiB RAM — PyTorch needs memory
+      "instance_type": "standard-3",
+      "max_instances": 2
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ML_SERVICE",
+        "class_name": "MLContainer"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["MLContainer"]
+    }
+  ],
+
+  "vars": {
+    "FLASK_ENV": "production",
+    "PORT": "5000",
+    // Set KAGGLE_MODEL_ENABLED=true once best_deepfake_model.pth is baked into image
+    "KAGGLE_MODEL_ENABLED": "false",
+    "ML_KAGGLE_WEIGHT": "0.5"
+  }
+}

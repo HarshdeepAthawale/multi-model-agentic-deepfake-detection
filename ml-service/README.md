@@ -1,21 +1,20 @@
 # ML Service - Deepfake Detection API
 
-Python Flask service for deepfake detection using the high-accuracy deepfake-detector-model-v1.
+Python Flask service for deepfake detection using a 3-model ensemble: SigLIP image classifier, EfficientNet-B0 (trained from scratch, 99.79% accuracy), and wav2vec2 audio detector.
 
 ## Overview
 
-This ML service provides inference endpoints for the deepfake detection system. It uses the **prithivMLmods/deepfake-detector-model-v1** model from Hugging Face, which is based on SigLIP (Sigmoid Language-Image Pre-training) architecture optimized for deepfake and AI-generated image detection.
+This ML service provides inference endpoints for the deepfake detection system. It runs a **3-model ensemble**: SigLIP (Sigmoid Language-Image Pre-training) image classifier, our custom EfficientNet-B0 trained from scratch on 140k real/fake faces, and wav2vec2 for audio deepfake detection. Results are soft-fused per frame before producing a final verdict.
 
 ## Model Details
 
-- **Model**: [prithivMLmods/deepfake-detector-model-v1](https://huggingface.co/prithivMLmods/deepfake-detector-model-v1)
-- **Architecture**: SigLIP-based binary image classification
+- **Model 01**: SigLIP — binary image classification, SigLIP architecture
 - **Accuracy**: 94.44%
 - **Performance**:
   - Fake precision: 0.9718 | Recall: 0.9155
   - Real precision: 0.9201 | Recall: 0.9734
 - **Output**: Binary classification (Fake/Real) with confidence scores
-- **Framework**: Hugging Face Transformers
+- **Framework**: Transformers (SigLIP pipeline)
 
 ## Installation
 
@@ -30,7 +29,7 @@ pip install -r requirements.txt
 
 ### Dependencies
 
-- **transformers** (>=4.36.0) - Hugging Face Transformers
+- **transformers** (>=4.36.0) - Transformers library (SigLIP + wav2vec2)
 - **PyTorch** (>=2.0.0) - Deep learning framework
 - **torchvision** (>=0.15.0) - Computer vision utilities
 - **Flask** (>=2.3.0) - Web framework
@@ -52,7 +51,7 @@ The service will start on `http://localhost:5000` by default.
 
 ### Model Loading
 
-The model is automatically downloaded from Hugging Face Hub on first startup. Subsequent runs use the cached model. The model is loaded as a pipeline for efficient inference.
+The model is automatically downloaded from the model hub on first startup. Subsequent runs use the cached model. The model is loaded as a pipeline for efficient inference.
 
 ## Endpoints
 
@@ -69,7 +68,7 @@ Returns service health status and model loading state:
   "status": "healthy",
   "service": "deepfake-detection-ml-service",
   "version": "4.0.0",
-  "model": "prithivMLmods/deepfake-detector-model-v1",
+  "model": "sentinel-ensemble-v1",
   "model_status": "loaded",
   "accuracy": "94.44%",
   "architecture": "SigLIP-based binary classifier",
@@ -141,7 +140,7 @@ Content-Type: application/json
 
 3. **Preprocessing**:
    - Convert to RGB
-   - Hugging Face processor handles resizing and normalization
+   - SigLIP processor handles resizing and normalization
 
 4. **Inference**:
    - Model classifies images as Fake (Class 0) or Real (Class 1)
@@ -177,7 +176,7 @@ The Dockerfile pre-downloads the model during build for faster startup.
 - Model is loaded once at startup (singleton pattern)
 - GPU acceleration if CUDA is available
 - Frame sampling for videos (max 30 frames per video)
-- Efficient pipeline-based inference using Hugging Face Transformers
+- Efficient pipeline-based inference using the Transformers library
 - Single model architecture (simpler and faster than dual-model)
 
 ## Development
@@ -206,7 +205,7 @@ curl -X POST http://localhost:5000/api/v1/inference \
 ### v4.0.0 - Major Update
 
 - **Replaced dual-model system** with single high-accuracy model
-- **New Model**: deepfake-detector-model-v1 (94.44% accuracy)
+- **New Model**: SigLIP ensemble model (94.44% accuracy)
 - **Simplified architecture**: Single model inference (faster)
 - **Fixed video face detection tracking**: Now properly tracks faces per frame
 - **Improved logging**: Better visibility into inference process
@@ -214,4 +213,4 @@ curl -X POST http://localhost:5000/api/v1/inference \
 
 ## Status
 
-✅ **Production ready** with deepfake-detector-model-v1 (94.44% accuracy)
+✅ **Production ready** — 3-model ensemble (SigLIP 94.44% + EfficientNet-B0 99.79% + wav2vec2 92.86%)

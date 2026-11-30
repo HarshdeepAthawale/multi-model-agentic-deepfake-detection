@@ -63,6 +63,9 @@ test of ml pipeline/
 # Local torch install (long-path workaround, not for repo)
 pt/
 
+# Dataset files (download locally, do not push to GitHub)
+dataset/
+
 # Claude Code config
 .claude/
 

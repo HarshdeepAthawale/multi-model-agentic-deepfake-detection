@@ -1,6 +1,6 @@
 """
 Dataset Builder
-Builds HuggingFace Dataset from training_dataset/{real,fake}/ for fine-tuning
+Builds Dataset from training_dataset/{real,fake}/ for fine-tuning
 """
 
 import os
@@ -45,7 +45,7 @@ def _list_images(directory):
 
 def build_dataset(max_samples=None):
     """
-    Build a HuggingFace Dataset from the training_dataset directory.
+    Build a Dataset from the training_dataset directory.
 
     Args:
         max_samples: Optional max samples per class for balanced training

@@ -11,7 +11,7 @@ Three complementary models are fused to produce every verdict:
 
 | # | Model | Modality | Accuracy |
 |---|-------|----------|----------|
-| 01 | HuggingFace SigLIP | Image | 94.44% |
+| 01 | SigLIP image classifier | Image | 94.44% |
 | 02 | **EfficientNet-B0 — designed & trained from scratch** | Image | **99.79%** |
 | 03 | wav2vec2 audio detector | Audio | 92.86% |
 
@@ -41,7 +41,7 @@ Three complementary models are fused to produce every verdict:
 |-------|------|
 | **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS |
 | **Backend** | Node.js, Express.js, MongoDB, JWT, FFmpeg |
-| **ML Service** | Python 3.10+, Flask, HuggingFace Transformers, PyTorch |
+| **ML Service** | Python 3.10+, Flask, Transformers, PyTorch |
 | **Infrastructure** | Docker, Docker Compose, Redis, Nginx |
 
 ## Architecture

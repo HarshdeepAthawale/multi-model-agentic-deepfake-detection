@@ -1,6 +1,6 @@
 """
 Trainer Module
-Background-thread fine-tuning with HuggingFace Trainer + hot-swap
+Background-thread fine-tuning with Trainer + hot-swap
 """
 
 import os

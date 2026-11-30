@@ -69,7 +69,7 @@ SENTINEL is developed using a modern, full-stack technology stack chosen for per
 
 - **Frontend:** Next.js 16 (App Router) with React 19 and TypeScript (strict), styled with Tailwind CSS v4 and a library of 60+ Radix/shadcn-ui components. Real-time updates use Socket.IO client; charts use Recharts; forms use React Hook Form + Zod.
 - **Backend:** Node.js 20 with Express.js 4. It orchestrates the 4-agent pipeline, handles JWT + Google OAuth authentication, RBAC, file uploads (Multer), media processing (fluent-ffmpeg, exifr), PDF/CSV/JSON export (PDFKit), notifications (Nodemailer) and logging (Winston). Security middleware includes Helmet, CORS, express-rate-limit and AES-256-CBC file encryption with SHA-256 integrity hashing.
-- **ML service:** Python 3.9 with Flask, PyTorch and torchvision (our from-scratch EfficientNet-B0), HuggingFace Transformers (primary SigLIP image detector and wav2vec2 audio detector), Pillow, OpenCV and mediapipe for face detection.
+- **ML service:** Python 3.9 with Flask, PyTorch and torchvision (our from-scratch EfficientNet-B0), Transformers (primary SigLIP image detector and wav2vec2 audio detector), Pillow, OpenCV and mediapipe for face detection.
 - **Data & infrastructure:** MongoDB 7 (primary store, via Mongoose) and Redis 7 (caching + Bull job queue). Containerisation with Docker and Docker Compose; CI/CD with GitHub Actions (tests, lint, type-check, build, Docker images, Trivy security scan).
 
 ## 3.Application Structure

@@ -6,7 +6,7 @@ Run:  pytest tests/test_kaggle_integration.py -v
 Requires: torch, torchvision, flask, flask-cors, Pillow, numpy, pytest
 (the ml-service requirements.txt provides these in CI / Docker).
 
-The HuggingFace `transformers` stack is NOT needed: the local modules that
+The `transformers` stack is NOT needed: the local modules that
 app.py imports (model_loader, trainer, dataset_builder, preprocessing,
 audio_preprocessing) are stubbed in sys.modules before app is imported, so the
 real app.py + real kaggle_model.py are exercised end-to-end.

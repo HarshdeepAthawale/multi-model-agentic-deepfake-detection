@@ -1,0 +1,8 @@
+{
+  // Cloudflare Pages — SENTINEL Frontend (Next.js 16)
+  // Deploy: npx wrangler pages deploy .next --project-name=sentinel-frontend
+  "name": "sentinel-frontend",
+  "pages_build_output_dir": ".next",
+  "compatibility_date": "2026-01-10",
+  "compatibility_flags": ["nodejs_compat"]
+}

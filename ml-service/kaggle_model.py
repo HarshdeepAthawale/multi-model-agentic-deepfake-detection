@@ -13,7 +13,7 @@ real-vs-fake/{train,valid} is alphabetical: ['fake', 'real'] -> fake == index 0.
 Enable by setting env vars:
   KAGGLE_MODEL_ENABLED=true
   KAGGLE_MODEL_PATH=/app/model/best_deepfake_model.pth   (optional; falls back to /app/model/best_deepfake_model.pth)
-  ML_KAGGLE_WEIGHT=0.5   (blend weight vs the HuggingFace pipeline, used in app.py)
+  ML_KAGGLE_WEIGHT=0.5   (blend weight vs the SigLIP pipeline, used in app.py)
 
 If no trained .pth is found the module reports unavailable and app.py skips it,
 so the service behaves exactly as before.

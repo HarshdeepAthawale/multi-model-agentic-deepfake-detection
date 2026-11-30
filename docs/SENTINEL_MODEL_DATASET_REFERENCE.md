@@ -133,7 +133,7 @@ SENTINEL uses three complementary models whose predictions are fused:
 
 | # | Model | Modality | Accuracy | Role |
 |---|---|---|---|---|
-| 01 | HuggingFace SigLIP | Image | 94.44% | General visual semantics |
+| 01 | SigLIP image classifier | Image | 94.44% | General visual semantics |
 | 02 | **EfficientNet-B0 (ours, from scratch)** | **Image** | **99.79%** | **GAN artefact specialist** |
 | 03 | wav2vec2 | Audio | 92.86% | Audio deepfake detection |
 
@@ -193,4 +193,4 @@ Outputs are stored as heatmaps in `figures/` and embedded in the report and note
 
 5. **What is the false negative rate?** — 19/10,000 (0.19%) — fakes incorrectly classified as real. Very low, meaning the model is conservative about calling something authentic.
 
-6. **Can the ensemble be turned off?** — Yes. `KAGGLE_MODEL_ENABLED=false` (default) uses only the HuggingFace primary model. The EfficientNet is additive and opt-in.
+6. **Can the ensemble be turned off?** — Yes. `KAGGLE_MODEL_ENABLED=false` (default) uses only the SigLIP primary model. The EfficientNet is additive and opt-in.

@@ -6,8 +6,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  output: 'standalone',
-  // Fix workspace root warning by explicitly setting Turbopack root
+  // 'standalone' is for Docker only; Cloudflare Pages handles its own output
   experimental: {
     turbo: {
       root: '.',

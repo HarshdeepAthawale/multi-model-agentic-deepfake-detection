@@ -200,7 +200,7 @@ def run_audio_inference(audio_data):
             return None, None
 
         # Prepare input for pipeline
-        # HuggingFace audio-classification expects dict with 'array' and 'sampling_rate'
+        # audio-classification expects dict with 'array' and 'sampling_rate'
         audio_input = {
             'array': audio_data['audio'],
             'sampling_rate': audio_data['sample_rate']
@@ -262,7 +262,7 @@ def run_inference(pipeline, images):
 
         # Ensemble with the Kaggle EfficientNet-B0 model (env-gated; off by default).
         # When enabled and a trained .pth is present, blend its per-frame fake probs
-        # with the HuggingFace pipeline probs so both models vote on every frame.
+        # with the SigLIP pipeline probs so both models vote on every frame.
         try:
             from kaggle_model import is_kaggle_model_available, run_kaggle_inference
             if is_kaggle_model_available():

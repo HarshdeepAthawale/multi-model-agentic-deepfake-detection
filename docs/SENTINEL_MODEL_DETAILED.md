@@ -97,7 +97,7 @@ Stage table (width × layers): 16×1, 24×2, 40×2, 80×3, 112×3, 192×4, 320×
 5. Returns a list of per-frame fake probabilities in [0,1].
 
 ### 4.6 Ensemble integration (`ml-service/app.py → run_inference()`)
-After the primary HuggingFace pipeline produces per-frame `fake_probs`, the new model scores
+After the primary SigLIP pipeline produces per-frame `fake_probs`, the new model scores
 the same frames and the two are blended:
 
 ```

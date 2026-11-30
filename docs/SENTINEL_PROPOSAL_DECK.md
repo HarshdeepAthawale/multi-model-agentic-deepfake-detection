@@ -135,7 +135,7 @@ Three columns, matching the "How It's Built" layout of the reference deck:
 Next.js and TypeScript frontend with a live dashboard, scanner, evidence vault and admin panel. Express.js backend running the 4-agent pipeline, with JWT authentication and role-based access (Admin, Operative, Analyst).
 
 **The Intelligence**
-PyTorch, HuggingFace Transformers and timm power the three expert models. OpenCV face detection crops faces before analysis. FastAPI serves the ensemble, returning per-model scores, the fused verdict and heatmaps.
+PyTorch, Transformers and timm power the three expert models. OpenCV face detection crops faces before analysis. FastAPI serves the ensemble, returning per-model scores, the fused verdict and heatmaps.
 
 **The Data & Deployment**
 PostgreSQL stores users, scans, per-model results and audit logs with full integrity. Redis handles the job queue and caching. Everything runs in Docker Compose with GPU support.

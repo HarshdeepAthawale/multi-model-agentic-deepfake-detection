@@ -1,0 +1,44 @@
+{
+  // Cloudflare Containers — SENTINEL Backend (Express.js + FFmpeg)
+  // Deploy: cd backend && npx wrangler deploy
+  "name": "sentinel-backend",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-10",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "containers": [
+    {
+      "class_name": "BackendContainer",
+      "image": "./Dockerfile",
+      // standard-2: 1 vCPU, 6 GiB RAM — enough for Express + FFmpeg
+      "instance_type": "standard-2",
+      "max_instances": 3
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BACKEND",
+        "class_name": "BackendContainer"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["BackendContainer"]
+    }
+  ],
+
+  // Secrets — set via: npx wrangler secret put <KEY>
+  // Required: MONGODB_URI, JWT_SECRET, JWT_REFRESH_SECRET,
+  //           REDIS_URL (or omit for KV), SESSION_SECRET,
+  //           GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ML_SERVICE_URL
+  "vars": {
+    "NODE_ENV": "production",
+    "PORT": "3001",
+    "ML_SERVICE_URL": "https://sentinel-ml.YOUR_SUBDOMAIN.workers.dev"
+  }
+}
