@@ -1,0 +1,2 @@
+# Store the demo weights as a plain file (Streamlit Cloud does not fetch Git LFS objects)
+*.pth -filter -diff -merge binary
