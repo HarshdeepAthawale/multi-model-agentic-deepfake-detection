@@ -1,2 +1,3 @@
-# Store the demo weights as a plain file (Streamlit Cloud does not fetch Git LFS objects)
-*.pth -filter -diff -merge binary
+# Store model files as plain blobs (Streamlit Cloud does not fetch Git LFS objects)
+*.onnx -filter -diff -merge binary
+*.json -filter -diff -merge

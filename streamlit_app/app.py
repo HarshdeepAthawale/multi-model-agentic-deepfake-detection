@@ -1,80 +1,71 @@
-"""SENTINEL: deepfake face detector (Streamlit demo)."""
-import os
-
+"""SENTINEL: agentic deepfake detection and authenticity verification (Streamlit app)."""
 import streamlit as st
-from PIL import Image
 
-import detector
+import db
+import shared
 
-st.set_page_config(page_title="SENTINEL | Deepfake Detector", page_icon="🛡️", layout="centered")
-
-
-def _model_url():
-    try:
-        return st.secrets["MODEL_URL"]
-    except Exception:
-        return os.environ.get("MODEL_URL")
+st.set_page_config(page_title="SENTINEL", page_icon="🛡️", layout="wide")
+shared.setup()
 
 
-@st.cache_resource(show_spinner="Loading model...")
-def get_model():
-    path = detector.find_weights(_model_url())
-    if path is None:
-        return None
-    return detector.load_model(path)
+def login_view():
+    st.title("SENTINEL")
+    st.caption("Agentic deepfake detection and authenticity verification")
+    sign_in, sign_up = st.tabs(["Sign in", "Create account"])
+
+    with sign_in:
+        with st.form("signin"):
+            email = st.text_input("Email")
+            password = st.text_input("Password", type="password")
+            if st.form_submit_button("Sign in", type="primary"):
+                user = db.authenticate(email, password)
+                if user:
+                    st.session_state["user"] = user
+                    db.audit(user["id"], "login")
+                    st.rerun()
+                st.error("Wrong email or password, or the account is disabled.")
+
+    with sign_up:
+        if db.user_count() == 0:
+            st.info("No accounts exist yet. The first account you create becomes the administrator.")
+        with st.form("signup"):
+            email = st.text_input("Email", key="su_email")
+            operative_id = st.text_input("Operative ID (optional)", key="su_op")
+            password = st.text_input("Password (8+ characters)", type="password", key="su_pw")
+            confirm = st.text_input("Confirm password", type="password", key="su_pw2")
+            if st.form_submit_button("Create account", type="primary"):
+                if password != confirm:
+                    st.error("The passwords do not match.")
+                else:
+                    user, error = db.create_user(email, password, operative_id)
+                    if error:
+                        st.error(error)
+                    else:
+                        st.session_state["user"] = user
+                        st.rerun()
 
 
-st.title("SENTINEL")
-st.caption("Deepfake face detection with EfficientNet-B0. Upload a face photo to check if it is real or AI-generated.")
+user = shared.current_user()
+if not user:
+    login_view()
+    st.stop()
+
+operations = [
+    st.Page("views/dashboard.py", title="Dashboard", icon="📊", default=True),
+    st.Page("views/scanner.py", title="Scanner", icon="🔍"),
+    st.Page("views/history.py", title="Scan history", icon="🗂️"),
+    st.Page("views/vault.py", title="Evidence vault", icon="🔒"),
+]
+system = [st.Page("views/about.py", title="About the model", icon="ℹ️")]
+if user["role"] == "admin":
+    system.insert(0, st.Page("views/admin.py", title="Admin", icon="🛠️"))
 
 with st.sidebar:
-    st.header("About the model")
-    st.markdown(
-        "- **Model:** EfficientNet-B0, fine-tuned from ImageNet weights\n"
-        "- **Trained on:** 140k Real and Fake Faces (70k real Flickr photos, 70k StyleGAN faces)\n"
-        "- **Test result:** 99.82% accuracy on 20,000 held-out faces (37 mistakes)\n"
-        "- **Verdicts:** 75%+ fake probability is Deepfake, 40-74% Suspicious, below 40% Authentic"
-    )
-    st.info(
-        "It was trained on StyleGAN faces vs real portraits. Other generators, heavy filters "
-        "and non-face images are outside what it has seen."
-    )
+    st.markdown(f"**{user['email']}**")
+    st.caption(f"Role: {user['role']}" + (f"  ·  ID: {user['operative_id']}" if user["operative_id"] else ""))
+    if st.button("Sign out"):
+        db.audit(user["id"], "logout")
+        st.session_state.clear()
+        st.rerun()
 
-model = get_model()
-if model is None:
-    st.error(
-        "Model weights not found. Place `best_deepfake_model.pth` next to `app.py`, "
-        "or set a `MODEL_URL` secret that points to the file."
-    )
-    st.stop()
-
-upload = st.file_uploader("Upload a face image", type=["jpg", "jpeg", "png", "webp"])
-if upload is None:
-    st.stop()
-
-image = Image.open(upload).convert("RGB")
-probs = detector.predict(model, image)
-p_fake = probs["fake"]
-label = detector.verdict(p_fake)
-
-left, right = st.columns(2)
-with left:
-    st.image(image, caption="Uploaded image", use_container_width=True)
-with right:
-    if label == "DEEPFAKE":
-        st.error(f"## {label}")
-    elif label == "SUSPICIOUS":
-        st.warning(f"## {label}")
-    else:
-        st.success(f"## {label}")
-    st.metric("Fake probability", f"{p_fake * 100:.1f}%")
-    st.progress(min(max(p_fake, 0.0), 1.0))
-    st.caption(f"Real probability: {probs['real'] * 100:.1f}%")
-
-if st.checkbox("Show Grad-CAM (where the model looked)"):
-    cam = detector.grad_cam(model, image)
-    st.image(
-        detector.overlay(image, cam),
-        caption="Warmer colours = regions that pushed the decision most",
-        width=320,
-    )
+st.navigation({"Operations": operations, "System": system}).run()

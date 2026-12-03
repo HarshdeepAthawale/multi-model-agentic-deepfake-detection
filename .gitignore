@@ -89,3 +89,11 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+# static export for Cloudflare
+/out/
+/.next-export/
+/deploy/hf-space/space/
+/deploy/hf-space/.secrets.json
+
+# Streamlit demo ships its ONNX model in git
+!streamlit_app/models/*.onnx

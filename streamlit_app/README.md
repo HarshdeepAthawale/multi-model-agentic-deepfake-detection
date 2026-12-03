@@ -1,38 +1,38 @@
-# SENTINEL Streamlit demo
+# SENTINEL on Streamlit
 
-Upload a face photo and the trained EfficientNet-B0 says whether it is real or AI-generated,
-with a fake probability, a verdict (Authentic / Suspicious / Deepfake) and an optional Grad-CAM heatmap.
-
-## Files
-- `app.py` - Streamlit UI
-- `detector.py` - model loading, prediction, Grad-CAM
-- `requirements.txt` - dependencies (CPU PyTorch)
+The full SENTINEL app (login and roles, four-agent scanner for images and video, history,
+evidence vault, admin panel) running on one Streamlit service. Inference uses the trained
+EfficientNet-B0 exported to ONNX, so there is no PyTorch dependency.
 
 ## Run locally
-```bash
+
+```
 pip install -r requirements.txt
 streamlit run app.py
 ```
-The weights `best_deepfake_model.pth` are looked up next to `app.py`, then in `../ml-service/model/`.
-Set `STREAMLIT_MODEL_PATH` to point somewhere else.
+
+The first account you create becomes the administrator.
 
 ## Deploy on Streamlit Community Cloud
-The weights are git-ignored (`*.pth`, `ml-service/model/`), so choose one:
 
-**A. Commit the weights (16 MB, fine for GitHub)**
-```bash
-cp ../ml-service/model/best_deepfake_model.pth .
-git add -f best_deepfake_model.pth
-git add . && git commit -m "Add Streamlit demo" && git push
+1. share.streamlit.io, New app, pick this repo and the `streamlit-demo` branch.
+2. Main file path: `streamlit_app/app.py`.
+3. Advanced settings, Secrets:
+
+```toml
+BACKUP_URL = "https://<your-backup-worker>.workers.dev"
+BACKUP_TOKEN = "<token>"
 ```
 
-**B. Host the weights elsewhere** (GitHub Release, Hugging Face, Drive direct link) and add a secret
-`MODEL_URL = "https://..."` in the app's Settings > Secrets. The app downloads it on first start.
+Without these secrets the app still works, but its database resets whenever the app restarts.
 
-Then go to https://share.streamlit.io, click **New app**, pick this repo and branch, set the main file
-to `streamlit_app/app.py`, and deploy. Streamlit installs `requirements.txt` automatically.
+## Persistence
 
-## Notes
-- Trained on StyleGAN faces vs real Flickr portraits (140k Real and Fake Faces). Other generators and
-  non-face images are outside its training data.
-- On Docker running on ARM, set `DISABLE_MKLDNN=1` to avoid an oneDNN crash.
+The database is one SQLite file. After writes it is snapshotted (debounced, gzip) to a
+Cloudflare Worker backed by R2 (`deploy/cloudflare-backup`) and restored at startup.
+If a restore fails, uploads stay disabled so a good snapshot is never overwritten by an empty one.
+
+## Re-export the model
+
+`python tools/export_onnx.py` converts the PyTorch weights to `models/efficientnet_b0_deepfake.onnx`
+and writes `models/cam_weights.json` for the heatmaps.
